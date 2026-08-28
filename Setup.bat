@@ -152,9 +152,18 @@ echo.
 call "!UE_ROOT!\Engine\Build\BatchFiles\Build.bat" MtlGameEditor Win64 Development -Project="%PROJECT%" -WaitMutex -FromMsBuild
 if errorlevel 1 (
 	echo.
-	echo ERROR: Manual rebuild failed.
-	echo You need Visual Studio 2022 with "Game development with C++"
-	echo ^(MSVC v143 + Windows 10/11 SDK^).
+	echo ERROR: Manual rebuild failed. Real Unreal log ^(last 60 lines^):
+	echo ------------------------------------------------------------
+	powershell -NoProfile -Command "Get-Content -LiteralPath $env:LOCALAPPDATA\UnrealBuildTool\Log.txt -Tail 60"
+	echo ------------------------------------------------------------
+	echo.
+	echo If you see 'longer than 260 characters': copy the project to C:\mtlgame first.
+	echo If you see NetFxSDK: run InstallPrereqs.bat
+	echo If you see Windows SDK: install Windows 10/11 SDK in Visual Studio Installer.
+	echo.
+	if not exist "%cd%\Saved" mkdir "%cd%\Saved"
+	copy /Y "%LOCALAPPDATA%\UnrealBuildTool\Log.txt" "%cd%\Saved\UBTLog.txt" >nul
+	echo Full log copied to Saved\UBTLog.txt
 	pause
 	exit /b 1
 )

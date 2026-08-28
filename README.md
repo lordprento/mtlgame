@@ -2,25 +2,20 @@
 
 Montreal open-world sandbox. Unreal Engine **5.8.2**.
 
-## Compile failed: `Could not find NetFxSDK`
+## Compile failed: path longer than 260 characters
 
-Unreal needs the **.NET Framework 4.8 Developer Pack**. Visual Studio Build Tools does not include it by default.
-
-1. Double-click **`InstallPrereqs.bat`** *or* install this yourself:  
-   https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48  
-   → **Developer Pack** (`NDP48-DevPack-ENU.exe`)
-2. Close Unreal.
-3. Double-click **`Rebuild.bat`**.
-4. When that succeeds, open **`mtlgame.uproject`** and press Play.
-
-The MSVC “compiler is newer than preferred” line is only a warning. The real failure is NetFxSDK.
-
-## First-time rebuild
+Do **not** build from `Downloads\mtlgame-cursor-add-unreal-engine-skills-...`. Copy to a short path:
 
 1. Close Unreal.
-2. `InstallPrereqs.bat` (once).
-3. `Rebuild.bat` (10–30 min).
-4. Open `mtlgame.uproject`.
+2. Double-click **`Relocate.bat`** (copies to `C:\mtlgame`)  
+   **or** copy the project yourself to `C:\mtlgame`.
+3. In `C:\mtlgame`, double-click **`Rebuild.bat`**.
+4. Open `C:\mtlgame\mtlgame.uproject`.
+
+## Compile failed: NetFxSDK
+
+Install the **.NET Framework 4.8 Developer Pack**, then rebuild:  
+https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48 → Developer Pack
 
 | Key | Action |
 |-----|--------|

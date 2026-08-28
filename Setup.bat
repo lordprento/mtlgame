@@ -23,6 +23,21 @@ if not exist "%PROJECT%" (
 	exit /b 1
 )
 
+powershell -NoProfile -Command "if ($pwd.Path.Length -gt 48) { exit 1 }"
+if errorlevel 1 (
+	echo.
+	echo ERROR: This folder path is too long for Unreal ^(Windows 260-char limit^).
+	echo Do not compile from Downloads with the ZIP folder name.
+	echo.
+	echo Close Unreal, then either:
+	echo   - Double-click Relocate.bat   ^(copies to C:\mtlgame^)
+	echo   - Or copy this folder to C:\mtlgame yourself
+	echo Then run Rebuild.bat from C:\mtlgame
+	echo.
+	pause
+	exit /b 1
+)
+
 echo [1/4] Looking for Unreal Engine 5.8.2 ...
 echo       Launcher: %EPIC_ROOT%\Launcher\Portal\Binaries\Win64
 echo       Engine:   %EPIC_ROOT%\UE_5.8   ^(5.8.2 usually installs here^)

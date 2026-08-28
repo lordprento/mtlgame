@@ -3,7 +3,7 @@
 *Last updated: 2026-08-28*
 
 ## Engine & Project Overview
-**Engine version:** UE 5.8 — Launcher or source
+**Engine version:** UE 5.8.2 — Launcher
 **Project name:** mtlgame
 **Description:** Montreal-set open-world sandbox. Phase 1 is a greybox Chaos vehicle prototype (asphalt vs ice).
 **Project type:** game

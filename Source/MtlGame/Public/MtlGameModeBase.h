@@ -23,6 +23,8 @@ public:
 	EMtlWorldDomain GetDefaultWorldDomain() const { return DefaultWorldDomain; }
 
 protected:
+	void EnsureGreyboxArena();
+
 	/** Maps that are RESO interiors must set this to IndoorRESOUnderground. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="MTL|World")
 	EMtlWorldDomain DefaultWorldDomain = EMtlWorldDomain::Outdoor;

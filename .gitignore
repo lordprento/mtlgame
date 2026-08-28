@@ -11,6 +11,9 @@ Build/
 *.sdf
 *.suo
 *.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
 *.xcodeproj
 *.xcworkspace
 *.DS_Store

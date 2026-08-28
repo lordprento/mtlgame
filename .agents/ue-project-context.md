@@ -72,7 +72,9 @@
 ## Build Configuration
 **Build targets:** Game, Editor
 **Custom macros / build flags:**
-- None
+- `DefaultBuildSettings = BuildSettingsVersion.V7`
+- `IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_8`
+- `IWYUSupport = IWYUSupport.Full` (do not use obsolete `bEnforceIWYU`)
 **Third-party libraries:**
 - None
 **Platform-specific notes:**

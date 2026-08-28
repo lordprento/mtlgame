@@ -6,10 +6,15 @@ Montreal open-world sandbox. Unreal Engine **5.8**.
 
 You do **not** need to generate project files by hand.
 
-1. Install **Unreal Engine 5.8** from the Epic Games Launcher (Library → Engine Versions → + → 5.8).
-2. Install **Visual Studio 2022** with the workload **Game development with C++**.
-3. Double-click **`Setup.bat`** in this folder.
-4. Wait. The first compile takes 10–30 minutes. The Unreal Editor opens when it is done.
+The folder `C:\Program Files\Epic Games\Launcher\Portal\Binaries\Win64` is the **Epic Games Launcher**, not the engine. Unreal Editor lives at `C:\Program Files\Epic Games\UE_5.8\` after you install 5.8.
+
+1. Open the Epic Games Launcher.
+2. **Unreal Engine** (left sidebar) → **Library** → Engine Versions → **+** → install **5.8**.
+3. Install **Visual Studio 2022** with the workload **Game development with C++**.
+4. Double-click **`Setup.bat`** in this folder.
+5. Wait. The first compile takes 10–30 minutes. The Unreal Editor opens when it is done.
+
+If 5.8 is missing, `Setup.bat` opens the Launcher for you and tells you what to click.
 
 Press **Play**. A greybox asphalt → ice → snowbank strip is created automatically.
 

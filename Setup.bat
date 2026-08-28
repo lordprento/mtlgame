@@ -18,6 +18,8 @@ echo.
 set "PROJECT=%cd%\mtlgame.uproject"
 set "UE_VERSION=5.8"
 set "UE_ROOT="
+set "EPIC_ROOT=%ProgramFiles%\Epic Games"
+set "LAUNCHER_EXE=%EPIC_ROOT%\Launcher\Portal\Binaries\Win64\EpicGamesLauncher.exe"
 
 if not exist "%PROJECT%" (
 	echo ERROR: mtlgame.uproject not found next to this script.
@@ -27,49 +29,63 @@ if not exist "%PROJECT%" (
 )
 
 echo [1/4] Looking for Unreal Engine %UE_VERSION% ...
+echo       Launcher is NOT the engine.
+echo       Launcher: %EPIC_ROOT%\Launcher\Portal\Binaries\Win64
+echo       Engine:   %EPIC_ROOT%\UE_%UE_VERSION%
+echo.
+
+:: Optional override: set UE58_ROOT before running
+if defined UE58_ROOT (
+	if exist "%UE58_ROOT%\Engine\Binaries\Win64\UnrealEditor.exe" set "UE_ROOT=%UE58_ROOT%"
+	if not defined UE_ROOT if exist "%UE58_ROOT%\Engine\Binaries\Win64\UnrealEditor-Win64-Shipping.exe" set "UE_ROOT=%UE58_ROOT%"
+)
 
 :: Epic Launcher registry (64-bit and 32-bit views)
-for %%K in (
-	"HKLM\SOFTWARE\EpicGames\Unreal Engine\%UE_VERSION%"
-	"HKLM\SOFTWARE\WOW6432Node\EpicGames\Unreal Engine\%UE_VERSION%"
-) do (
-	if not defined UE_ROOT (
-		for /f "tokens=2*" %%A in ('reg query %%K /v InstalledDirectory 2^>nul') do (
-			if exist "%%B\Engine\Binaries\Win64\UnrealEditor.exe" set "UE_ROOT=%%B"
+if not defined UE_ROOT (
+	for %%K in (
+		"HKLM\SOFTWARE\EpicGames\Unreal Engine\%UE_VERSION%"
+		"HKLM\SOFTWARE\WOW6432Node\EpicGames\Unreal Engine\%UE_VERSION%"
+	) do (
+		if not defined UE_ROOT (
+			for /f "tokens=2*" %%A in ('reg query %%K /v InstalledDirectory 2^>nul') do (
+				if exist "%%B\Engine\Binaries\Win64\UnrealEditor.exe" set "UE_ROOT=%%B"
+				if not defined UE_ROOT if exist "%%B\Engine\Binaries\Win64\UnrealEditor-Win64-Shipping.exe" set "UE_ROOT=%%B"
+			)
 		)
 	)
 )
 
-:: Common install folders
-if not defined UE_ROOT if exist "%ProgramFiles%\Epic Games\UE_%UE_VERSION%\Engine\Binaries\Win64\UnrealEditor.exe" (
-	set "UE_ROOT=%ProgramFiles%\Epic Games\UE_%UE_VERSION%"
+:: Default Epic install next to the Launcher
+if not defined UE_ROOT if exist "%EPIC_ROOT%\UE_%UE_VERSION%\Engine\Binaries\Win64\UnrealEditor.exe" (
+	set "UE_ROOT=%EPIC_ROOT%\UE_%UE_VERSION%"
 )
-if not defined UE_ROOT if exist "%ProgramFiles%\Epic Games\UE_%UE_VERSION%\Engine\Binaries\Win64\UnrealEditor-Win64-Shipping.exe" (
-	set "UE_ROOT=%ProgramFiles%\Epic Games\UE_%UE_VERSION%"
-)
-
-:: Source-build hint: user can set UE_ROOT before running
-if not defined UE_ROOT if defined UE58_ROOT if exist "%UE58_ROOT%\Engine\Binaries\Win64\UnrealEditor.exe" (
-	set "UE_ROOT=%UE58_ROOT%"
+if not defined UE_ROOT if exist "%EPIC_ROOT%\UE_%UE_VERSION%\Engine\Binaries\Win64\UnrealEditor-Win64-Shipping.exe" (
+	set "UE_ROOT=%EPIC_ROOT%\UE_%UE_VERSION%"
 )
 
 if not defined UE_ROOT (
 	echo.
-	echo ERROR: Unreal Engine 5.8 is not installed ^(or not where this script can see it^).
+	echo ERROR: The Epic Games Launcher is installed, but Unreal Engine 5.8 is not.
+	echo.
+	echo That Win64 folder you found is the Launcher, not the editor:
+	echo   %EPIC_ROOT%\Launcher\Portal\Binaries\Win64
+	echo.
+	echo After 5.8 is installed you should have this folder:
+	echo   %EPIC_ROOT%\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
 	echo.
 	echo Do this once:
-	echo   1. Open the Epic Games Launcher
-	echo   2. Unreal Engine  -^>  Library  -^>  Engine Versions  -^>  plus button
-	echo   3. Install 5.8
-	echo   4. Also install Visual Studio 2022 with the workload
-	echo      "Game development with C++"
-	echo   5. Double-click Setup.bat again
+	echo   1. I will open the Epic Games Launcher for you
+	echo   2. Click  Unreal Engine  ^(left sidebar^)
+	echo   3. Library tab  -^>  Engine Versions  -^>  plus  ^(^)^
+	echo   4. Install  5.8
+	echo   5. Also install Visual Studio 2022 with "Game development with C++"
+	echo   6. Double-click Setup.bat again when the 5.8 download is finished
 	echo.
-	echo If 5.8 lives in a custom folder, run this in Command Prompt:
-	echo   set UE58_ROOT=D:\Path\To\UE_5.8
-	echo   Setup.bat
-	echo.
-	start "" "https://store.epicgames.com/en-US/download" >nul 2>&1
+	if exist "%LAUNCHER_EXE%" (
+		start "" "%LAUNCHER_EXE%"
+	) else (
+		start "" "https://store.epicgames.com/en-US/download"
+	)
 	pause
 	exit /b 1
 )
@@ -101,11 +117,13 @@ echo.
 echo [3/4] Generating project files for UE 5.8 ...
 
 set "UVS="
-if exist "%ProgramFiles(x86)%\Epic Games\Launcher\Engine\Binaries\Win64\UnrealVersionSelector.exe" (
-	set "UVS=%ProgramFiles(x86)%\Epic Games\Launcher\Engine\Binaries\Win64\UnrealVersionSelector.exe"
-)
-if not defined UVS if exist "!UE_ROOT!\Engine\Binaries\Win64\UnrealVersionSelector-Win64-Shipping.exe" (
-	set "UVS=!UE_ROOT!\Engine\Binaries\Win64\UnrealVersionSelector-Win64-Shipping.exe"
+for %%P in (
+	"%EPIC_ROOT%\Launcher\Engine\Binaries\Win64\UnrealVersionSelector.exe"
+	"%ProgramFiles(x86)%\Epic Games\Launcher\Engine\Binaries\Win64\UnrealVersionSelector.exe"
+	"!UE_ROOT!\Engine\Binaries\Win64\UnrealVersionSelector-Win64-Shipping.exe"
+	"!UE_ROOT!\Engine\Binaries\Win64\UnrealVersionSelector.exe"
+) do (
+	if not defined UVS if exist %%P set "UVS=%%~P"
 )
 
 if defined UVS (

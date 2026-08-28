@@ -59,6 +59,30 @@ if not defined UE_ROOT (
 echo       Found: !UE_ROOT!
 echo.
 
+echo [1b] Checking .NET Framework SDK ^(NetFxSDK^) ...
+set "HAS_NETFX="
+for %%K in (
+	"HKLM\SOFTWARE\WOW6432Node\Microsoft\Microsoft SDKs\NETFXSDK\4.8"
+	"HKLM\SOFTWARE\Microsoft\Microsoft SDKs\NETFXSDK\4.8"
+	"HKLM\SOFTWARE\WOW6432Node\Microsoft\Microsoft SDKs\NETFXSDK\4.6.2"
+	"HKLM\SOFTWARE\Microsoft\Microsoft SDKs\NETFXSDK\4.6.2"
+) do (
+	reg query %%K /v KitsInstallationFolder >nul 2>&1 && set "HAS_NETFX=1"
+)
+if not defined HAS_NETFX (
+	echo.
+	echo ERROR: .NET Framework SDK 4.6+ is missing. Unreal cannot compile without it.
+	echo This is the SwarmInterface / NetFxSDK error.
+	echo.
+	echo Run InstallPrereqs.bat  ^(installs the 4.8 Developer Pack^)
+	echo then run Rebuild.bat again.
+	echo.
+	pause
+	exit /b 1
+)
+echo       NetFxSDK found.
+echo.
+
 echo [2/4] Checking Visual Studio C++ tools ...
 set "VSWHERE=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
 set "HAS_MSVC="

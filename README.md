@@ -2,31 +2,28 @@
 
 Montreal open-world sandbox. Unreal Engine **5.8.2**.
 
-## Unreal says “must be rebuilt manually”
+## Compile failed: `Could not find NetFxSDK`
 
-That is expected. This is a C++ project and GitHub does not ship compiled `Binaries`.
+Unreal needs the **.NET Framework 4.8 Developer Pack**. Visual Studio Build Tools does not include it by default.
 
-1. **Close Unreal Editor.**
-2. Double-click **`Rebuild.bat`** in this folder.
-3. Wait 10–30 minutes. Do not close the black window.
-4. When it says the rebuild succeeded, double-click **`mtlgame.uproject`**.
-5. Press **Play**.
+1. Double-click **`InstallPrereqs.bat`** *or* install this yourself:  
+   https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48  
+   → **Developer Pack** (`NDP48-DevPack-ENU.exe`)
+2. Close Unreal.
+3. Double-click **`Rebuild.bat`**.
+4. When that succeeds, open **`mtlgame.uproject`** and press Play.
 
-You need **Visual Studio 2022** with the workload **Game development with C++** or the rebuild will fail. Install that, then run `Rebuild.bat` again.
+The MSVC “compiler is newer than preferred” line is only a warning. The real failure is NetFxSDK.
 
-5.8.2 usually lives here (not in the Launcher folder):
+## First-time rebuild
 
-`C:\Program Files\Epic Games\UE_5.8`
+1. Close Unreal.
+2. `InstallPrereqs.bat` (once).
+3. `Rebuild.bat` (10–30 min).
+4. Open `mtlgame.uproject`.
 
 | Key | Action |
 |-----|--------|
 | W / S | Throttle / brake |
 | A / D | Steer |
 | Space | Handbrake |
-
-If the engine is in a custom folder:
-
-```bat
-set UE58_ROOT=D:\Path\To\UE_5.8
-Rebuild.bat
-```

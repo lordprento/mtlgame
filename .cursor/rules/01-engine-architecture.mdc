@@ -1,0 +1,92 @@
+---
+description: MTL Game engine architecture laws — Enhanced Input, event-driven gameplay, physical surfaces, indoor/outdoor World Partition. Always apply to C++ and config work.
+alwaysApply: true
+---
+
+# MTL Engine Architecture
+
+Montreal open-world sandbox. Unreal Engine 5.8.2. Target **60 FPS on RTX 3060**.
+
+Read `.agents/ue-project-context.md` before changing gameplay code.
+
+## 1. Input — Enhanced Input only
+
+Legacy input is banned. Do not use:
+
+- `UInputComponent::BindAction(FName, ...)` / `BindAxis` / `BindAxisKey` / `BindKey` / `BindTouch` / `BindVectorAxis`
+- `APlayerController::InputKey`, `InputAxis`, `PlayerInput->AddActionMapping`, `AddAxisMapping`
+- `Config/DefaultInput.ini` `ActionMappings` / `AxisMappings` (except the Enhanced Input class overrides already checked in)
+- `SetupActionMappings` or any `UPlayerInput` legacy remap path
+
+Required pattern:
+
+- One `UInputAction` per logical action. Value types: Boolean / Axis1D / Axis2D / Axis3D.
+- Bind through `UEnhancedInputComponent::BindAction`.
+- Add / remove `UInputMappingContext` via `UEnhancedInputLocalPlayerSubsystem` in `BeginPlay` or after `Possess`, never in `SetupPlayerInputComponent`.
+- Use `Started` for press-once, `Triggered` for held axes, `Completed` for release.
+- Mode switches (on foot / vehicle / UI) are extra mapping contexts with higher priority. Do not stack conflicting legacy binds.
+
+PlayerController owns input mode (`FInputModeGameOnly` / `GameAndUI` / `UIOnly`). Pawns bind pawn-specific actions.
+
+## 2. Event-driven gameplay — no spatial queries in Tick
+
+`Tick`, `PlayerTick`, and `TickComponent` must not:
+
+- Call `LineTrace*`, `Sweep*`, `Overlap*`, `AsyncLineTrace*`, `AsyncSweep*`
+- Call `GetComponentByClass` / `FindComponentByClass` / `GetComponents` as a per-frame search
+- Poll actors with `TActorIterator`, `GetOverlappingActors`, or world `GetAllActors*`
+
+Use:
+
+- `OnComponentHit` / `OnComponentBeginOverlap` / `OnComponentEndOverlap` (bind once, cache the component in `BeginPlay`)
+- Delegates (`DECLARE_DYNAMIC_MULTICAST_DELEGATE_*`, GAS events, input callbacks)
+- `FTimerHandle` or `AsyncLineTraceByChannel` with a completion callback when a query is actually required
+- Chaos vehicle wheel contact (`GetWheelState`) plus a **timer-driven** (not Tick) wheel sweep for surface materials
+
+Caching: store `TObjectPtr` component references in `BeginPlay`. Do not re-Find them every frame.
+
+Budget: a Tick body that traces is a 60 FPS regression on an RTX 3060 open world. Treat it as a ship blocker.
+
+## 3. Physics surfaces — Asphalt, Ice, Snowbank
+
+Every walkable / drivable surface must accept a `UPhysicalMaterial` and resolve to one of:
+
+| Surface        | Asset name token   | `EPhysicalSurface` | Lateral friction |
+|----------------|--------------------|--------------------|------------------|
+| Asphalt        | `PhysMat_Asphalt`  | `SurfaceType1`     | **1.0**          |
+| Ice            | `PhysMat_Ice`      | `SurfaceType2`     | **0.15**         |
+| Snowbank       | `PhysMat_Snowbank` | `SurfaceType3`     | **0.4**          |
+
+Rules:
+
+- Do not hard-code friction on a mesh or Chaos wheel class as the only source of grip. Grip is a function of the contacted physical material.
+- Identify ice by surface type **or** by the `PhysMat_Ice` name token. Same for asphalt and snowbank.
+- Apply Chaos wheel grip through `UChaosWheeledVehicleMovementComponent::SetWheelFrictionMultiplier`. Do not write `UChaosVehicleWheel::FrictionForceMultiplier` and expect the solver to pick it up at runtime.
+- Broadcast surface changes on a delegate. Consumers must not poll the phys mat from Tick.
+- `FCollisionQueryParams::bReturnPhysicalMaterial` must be true on any gameplay sweep that cares about surfaces.
+
+`Config/DefaultEngine.ini` physical surface slots 1–3 are reserved for these three. Do not reuse them.
+
+## 4. Indoor (RESO Underground) vs Outdoor World Partition
+
+Outdoor Montreal and indoor RESO (underground mall / metro) are **separate streaming domains**. They must never share a World Partition grid, loading range, or HLOD layer.
+
+| Domain                         | Grid cell | Loading range | Notes                                      |
+|--------------------------------|-----------|---------------|--------------------------------------------|
+| Outdoor                        | 25600 uu (256 m) | 12800 uu (128 m) | HLOD on. PlayerController is the streaming source. |
+| Indoor — RESO Underground      | 3200 uu (32 m)   | 4000 uu (40 m)   | No distant HLOD. Tight cells. Data layer driven. |
+
+Rules:
+
+- Outdoor persistent WP level does not contain RESO interior actors.
+- RESO interiors live on the `RESO_Underground` data layer (or a dedicated indoor world) and are activated via `UDataLayerManager`, not by shrinking the outdoor grid.
+- Do not use legacy streaming volumes to drive World Partition.
+- Cross-domain references are `TSoftObjectPtr` / `TSoftClassPtr` only. Hard `UPROPERTY` pointers between outdoor and RESO keep both loaded.
+- Tune numbers in `UMtlWorldStreamingSettings` (`Config/DefaultEngine.ini`). Do not fork ad-hoc radii in Blueprints.
+- Dedicated server streaming is source-driven (player controllers), never view-frustum driven.
+
+## 5. C++ defaults
+
+- UE5 prefixes (`A`/`U`/`F`/`E`/`I`), `#pragma once`, `GENERATED_BODY()`, `TObjectPtr` for `UObject` members.
+- Public headers include only what they name. IWYU is on.
+- No Blueprint assets until the Lead TD review of the C++ greybox. Native classes must be playable without authored `.uasset` input actions (C++ default IMC is allowed).

@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="mtlgame-sample">
+  <bounds minlat="45.5008" minlon="-73.5690" maxlat="45.5026" maxlon="-73.5656"/>
+  <node id="1" lat="45.50128611" lon="-73.56799093" version="1"/>
+  <node id="2" lat="45.50128611" lon="-73.56763267" version="1"/>
+  <node id="3" lat="45.50148406" lon="-73.56763267" version="1"/>
+  <node id="4" lat="45.50148406" lon="-73.56799093" version="1"/>
+  <node id="5" lat="45.50128611" lon="-73.56799093" version="1"/>
+  <node id="6" lat="45.50127712" lon="-73.56740236" version="1"/>
+  <node id="7" lat="45.50127712" lon="-73.56694174" version="1"/>
+  <node id="8" lat="45.50143907" lon="-73.56694174" version="1"/>
+  <node id="9" lat="45.50143907" lon="-73.56740236" version="1"/>
+  <node id="10" lat="45.50127712" lon="-73.56740236" version="1"/>
+  <node id="11" lat="45.50130411" lon="-73.56672423" version="1"/>
+  <node id="12" lat="45.50130411" lon="-73.56646833" version="1"/>
+  <node id="13" lat="45.50152005" lon="-73.56646833" version="1"/>
+  <node id="14" lat="45.50152005" lon="-73.56672423" version="1"/>
+  <node id="15" lat="45.50130411" lon="-73.56672423" version="1"/>
+  <node id="16" lat="45.50195193" lon="-73.56795254" version="1"/>
+  <node id="17" lat="45.50195193" lon="-73.56741515" version="1"/>
+  <node id="18" lat="45.50213188" lon="-73.56741515" version="1"/>
+  <node id="19" lat="45.50213188" lon="-73.56795254" version="1"/>
+  <node id="20" lat="45.50195193" lon="-73.56795254" version="1"/>
+  <node id="21" lat="45.50196093" lon="-73.56713367" version="1"/>
+  <node id="22" lat="45.50196093" lon="-73.56682659" version="1"/>
+  <node id="23" lat="45.50219486" lon="-73.56682659" version="1"/>
+  <node id="24" lat="45.50219486" lon="-73.56713367" version="1"/>
+  <node id="25" lat="45.50196093" lon="-73.56713367" version="1"/>
+  <node id="26" lat="45.50186196" lon="-73.56640435" version="1"/>
+  <node id="27" lat="45.50186196" lon="-73.56609727" version="1"/>
+  <node id="28" lat="45.50196993" lon="-73.56609727" version="1"/>
+  <node id="29" lat="45.50196993" lon="-73.56625081" version="1"/>
+  <node id="30" lat="45.50213188" lon="-73.56625081" version="1"/>
+  <node id="31" lat="45.50213188" lon="-73.56640435" version="1"/>
+  <node id="32" lat="45.50186196" lon="-73.56640435" version="1"/>
+  <node id="33" lat="45.50170000" lon="-73.56576460" version="1"/>
+  <node id="34" lat="45.50170000" lon="-73.56575181" version="1"/>
+  <node id="35" lat="45.50170000" lon="-73.56576460" version="1"/>
+  <node id="36" lat="45.50170000" lon="-73.56883540" version="1"/>
+  <node id="37" lat="45.50170000" lon="-73.56806770" version="1"/>
+  <node id="38" lat="45.50170000" lon="-73.56730000" version="1"/>
+  <node id="39" lat="45.50170000" lon="-73.56653230" version="1"/>
+  <node id="40" lat="45.50170000" lon="-73.56576460" version="1"/>
+  <node id="41" lat="45.50089022" lon="-73.56730000" version="1"/>
+  <node id="42" lat="45.50134010" lon="-73.56730000" version="1"/>
+  <node id="43" lat="45.50170000" lon="-73.56730000" version="1"/>
+  <node id="44" lat="45.50205990" lon="-73.56730000" version="1"/>
+  <node id="45" lat="45.50250978" lon="-73.56730000" version="1"/>
+  <node id="46" lat="45.50116015" lon="-73.56845155" version="1"/>
+  <node id="47" lat="45.50116015" lon="-73.56781180" version="1"/>
+  <node id="48" lat="45.50116015" lon="-73.56704410" version="1"/>
+  <node id="49" lat="45.50116015" lon="-73.56627640" version="1"/>
+  <node id="50" lat="45.50116015" lon="-73.56627640" version="1"/>
+  <node id="51" lat="45.50161002" lon="-73.56627640" version="1"/>
+  <node id="52" lat="45.50205990" lon="-73.56627640" version="1"/>
+  <node id="53" lat="45.50241980" lon="-73.56627640" version="1"/>
+  <node id="54" lat="45.50232983" lon="-73.56832360" version="1"/>
+  <node id="55" lat="45.50232983" lon="-73.56755590" version="1"/>
+  <node id="56" lat="45.50234782" lon="-73.56678820" version="1"/>
+  <node id="57" lat="45.50236582" lon="-73.56614845" version="1"/>
+  <node id="58" lat="45.50152005" lon="-73.56755590" version="1"/>
+  <node id="59" lat="45.50152005" lon="-73.56704410" version="1"/>
+  <way id="1000" version="1">
+    <nd ref="1"/>
+    <nd ref="2"/>
+    <nd ref="3"/>
+    <nd ref="4"/>
+    <nd ref="5"/>
+    <tag k="building" v="yes"/>
+    <tag k="building:levels" v="12"/>
+    <tag k="name" v="Tour Sud"/>
+  </way>
+  <way id="1001" version="1">
+    <nd ref="6"/>
+    <nd ref="7"/>
+    <nd ref="8"/>
+    <nd ref="9"/>
+    <nd ref="10"/>
+    <tag k="building" v="office"/>
+    <tag k="height" v="22"/>
+    <tag k="name" v="Bloc Hauteur"/>
+  </way>
+  <way id="1002" version="1">
+    <nd ref="11"/>
+    <nd ref="12"/>
+    <nd ref="13"/>
+    <nd ref="14"/>
+    <nd ref="15"/>
+    <tag k="building" v="yes"/>
+    <tag k="name" v="Default 3 etages"/>
+  </way>
+  <way id="1003" version="1">
+    <nd ref="16"/>
+    <nd ref="17"/>
+    <nd ref="18"/>
+    <nd ref="19"/>
+    <nd ref="20"/>
+    <tag k="building" v="apartments"/>
+    <tag k="building:levels" v="6"/>
+    <tag k="name" v="Residences Nord"/>
+  </way>
+  <way id="1004" version="1">
+    <nd ref="21"/>
+    <nd ref="22"/>
+    <nd ref="23"/>
+    <nd ref="24"/>
+    <nd ref="25"/>
+    <tag k="building" v="retail"/>
+    <tag k="building:levels" v="4"/>
+    <tag k="height" v="14 m"/>
+    <tag k="name" v="Commerce"/>
+  </way>
+  <way id="1005" version="1">
+    <nd ref="26"/>
+    <nd ref="27"/>
+    <nd ref="28"/>
+    <nd ref="29"/>
+    <nd ref="30"/>
+    <nd ref="31"/>
+    <nd ref="32"/>
+    <tag k="building" v="yes"/>
+    <tag k="building:levels" v="8"/>
+    <tag k="name" v="Edifice L"/>
+  </way>
+  <way id="1006" version="1">
+    <nd ref="33"/>
+    <nd ref="34"/>
+    <nd ref="35"/>
+    <tag k="building" v="yes"/>
+    <tag k="name" v="Degenerate"/>
+  </way>
+  <way id="1007" version="1">
+    <nd ref="36"/>
+    <nd ref="37"/>
+    <nd ref="38"/>
+    <nd ref="39"/>
+    <nd ref="40"/>
+    <tag k="highway" v="primary"/>
+    <tag k="name" v="Boulevard Rene-Levesque"/>
+    <tag k="lanes" v="4"/>
+  </way>
+  <way id="1008" version="1">
+    <nd ref="41"/>
+    <nd ref="42"/>
+    <nd ref="43"/>
+    <nd ref="44"/>
+    <nd ref="45"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="name" v="Rue University"/>
+  </way>
+  <way id="1009" version="1">
+    <nd ref="46"/>
+    <nd ref="47"/>
+    <nd ref="48"/>
+    <nd ref="49"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Rue Sainte-Catherine"/>
+  </way>
+  <way id="1010" version="1">
+    <nd ref="50"/>
+    <nd ref="51"/>
+    <nd ref="52"/>
+    <nd ref="53"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Rue de la Montagne"/>
+  </way>
+  <way id="1011" version="1">
+    <nd ref="54"/>
+    <nd ref="55"/>
+    <nd ref="56"/>
+    <nd ref="57"/>
+    <tag k="highway" v="tertiary"/>
+    <tag k="name" v="Rue Sherbrooke"/>
+  </way>
+  <way id="1012" version="1">
+    <nd ref="58"/>
+    <nd ref="59"/>
+    <tag k="highway" v="footway"/>
+    <tag k="name" v="Trottoir"/>
+  </way>
+</osm>

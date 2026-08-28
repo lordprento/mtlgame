@@ -98,6 +98,14 @@ if not defined HAS_NETFX (
 echo       NetFxSDK found.
 echo.
 
+if exist "%cd%\Intermediate" (
+	findstr /s /m /i /c:"Downloads" "%cd%\Intermediate\*" >nul 2>&1
+	if not errorlevel 1 (
+		echo Stale Intermediate cache still points at Downloads. Deleting it...
+		rmdir /s /q "%cd%\Intermediate"
+	)
+)
+
 echo [2/4] Checking Visual Studio C++ tools ...
 set "VSWHERE=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
 set "HAS_MSVC="

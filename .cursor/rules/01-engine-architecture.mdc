@@ -5,7 +5,7 @@ alwaysApply: true
 
 # MTL Engine Architecture
 
-Montreal open-world sandbox. Unreal Engine 5.4+. Target **60 FPS on RTX 3060**.
+Montreal open-world sandbox. Unreal Engine 5.8. Target **60 FPS on RTX 3060**.
 
 Read `.agents/ue-project-context.md` before changing gameplay code.
 

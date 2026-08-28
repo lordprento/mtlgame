@@ -5,7 +5,7 @@ public class MtlGame : ModuleRules
 	public MtlGame(ReadOnlyTargetRules Target) : base(Target)
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
-		bEnforceIWYU = true;
+		IWYUSupport = IWYUSupport.Full;
 
 		PublicDependencyModuleNames.AddRange(new string[]
 		{

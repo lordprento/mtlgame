@@ -1,6 +1,6 @@
 {
 	"FileVersion": 3,
-	"EngineAssociation": "5.4",
+	"EngineAssociation": "5.8",
 	"Category": "Games",
 	"Description": "Montreal open-world sandbox. Phase 1 greybox mechanics prototype.",
 	"Modules": [
